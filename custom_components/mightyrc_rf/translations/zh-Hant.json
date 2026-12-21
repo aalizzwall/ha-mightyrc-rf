@@ -1,0 +1,66 @@
+{
+  "config": {
+    "step": {
+      "bluetooth_confirm": {
+        "title": "設定 MightyRC 433MHz 基地台",
+        "description": "是否要將 **{name}**（`{address}`）新增為 433MHz 無線插座基地台？"
+      },
+      "user": {
+        "title": "設定 MightyRC 433MHz 基地台",
+        "description": "選擇自動掃描到的 MightyRC 或手動輸入藍牙 MAC 位址。設定完成後可隨時透過「設定（Configure）」介面新增或刪除更多 BH9907U 插座。",
+        "data": {
+          "address": "MightyRC 藍牙位址",
+          "name": "第一顆插座名稱（選填）",
+          "rf_addr": "第一顆插座位址（16進位，尾碼須為 0）"
+        }
+      }
+    },
+    "error": {
+      "invalid_rf_addr": "插座位址格式錯誤，請輸入 0x000000～0xFFFFF0 且尾碼為 0（例如 0x123450）。"
+    },
+    "abort": {
+      "already_configured": "此 MightyRC 已經設定過了。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "管理 BH9907U 無線插座",
+        "menu_options": {
+          "add_outlet": "新增插座",
+          "remove_outlet": "刪除插座",
+          "pair_outlet": "對碼學習現有插座"
+        }
+      },
+      "add_outlet": {
+        "title": "新增 BH9907U 插座",
+        "description": "輸入插座名稱與不重複的 20-bit 位址（尾碼須為 0）。若勾選「儲存後立即發送對碼訊號」，送出後長按 BH9907U 側邊按鈕 5 秒至紅燈閃爍即可完成學習。",
+        "data": {
+          "name": "插座名稱",
+          "rf_addr": "插座位址（尾碼須為 0）",
+          "start_pair": "儲存後立即發送 15 次對碼訊號"
+        }
+      },
+      "remove_outlet": {
+        "title": "刪除 BH9907U 插座",
+        "data": {
+          "rf_addr": "選擇要刪除的插座"
+        }
+      },
+      "pair_outlet": {
+        "title": "對碼學習 BH9907U 插座",
+        "description": "選擇插座後按送出，MightyRC 將每隔 1.5 秒連發 15 次 ON 訊號。請趁此時長按 BH9907U 側邊按鈕 5 秒至紅燈閃爍後放開，待紅燈停止閃爍即對碼成功。",
+        "data": {
+          "rf_addr": "選擇要對碼的插座"
+        }
+      }
+    },
+    "error": {
+      "invalid_rf_addr": "插座位址格式錯誤，請輸入 0x000000～0xFFFFF0 且尾碼為 0（例如 0x123450）。",
+      "duplicate_rf_addr": "這個插座位址已經被其他插座使用，請更換一個位址。"
+    },
+    "abort": {
+      "no_outlets": "目前尚未建立任何插座，請先新增插座。"
+    }
+  }
+}

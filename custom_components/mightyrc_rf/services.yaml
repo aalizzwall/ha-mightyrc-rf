@@ -1,0 +1,77 @@
+send_rf:
+  name: 發送 433MHz 開關訊號 (Send RF Command)
+  description: 透過 MightyRC 發送指定的 433.92MHz 開或關指令給 BH9907U 插座。
+  fields:
+    rf_addr:
+      name: 插座位址 (20-bit Hex)
+      description: 20-bit 基底位址，尾碼須為 0（例如 0x123450）。
+      required: true
+      example: "0x123450"
+      selector:
+        text:
+    action:
+      name: 動作
+      description: 選擇開啟 (on) 或關閉 (off)。
+      required: true
+      default: "on"
+      selector:
+        select:
+          options:
+            - "on"
+            - "off"
+    repeat:
+      name: 重複發送次數
+      description: 連續發送次數 (1~5)。
+      required: false
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 5
+          mode: box
+    address:
+      name: MightyRC 藍牙位址 (選填)
+      description: 若有多台 MightyRC，可指定特定藍牙 MAC 位址；留空則使用第一台。
+      required: false
+      example: "AA:BB:CC:DD:EE:FF"
+      selector:
+        text:
+
+pair_outlet:
+  name: 對碼學習新插座 (Pair BH9907U Outlet)
+  description: 連續發送 ON 對碼訊號，方便長按 BH9907U 側邊按鈕 5 秒閃紅燈完成學習。
+  fields:
+    rf_addr:
+      name: 插座位址 (20-bit Hex)
+      description: 要配對給這顆插座的 20-bit 基底位址（尾碼須為 0，例如 0x123460）。
+      required: true
+      example: "0x123460"
+      selector:
+        text:
+    count:
+      name: 發送次數
+      description: 連發次數 (預設 15 次，約 22 秒)。
+      required: false
+      default: 15
+      selector:
+        number:
+          min: 1
+          max: 30
+          mode: box
+    interval:
+      name: 間隔秒數
+      description: 每次發送間隔（秒）。
+      required: false
+      default: 1.5
+      selector:
+        number:
+          min: 0.3
+          max: 5.0
+          step: 0.1
+          mode: box
+    address:
+      name: MightyRC 藍牙位址 (選填)
+      description: 若有多台 MightyRC，可指定特定藍牙 MAC 位址；留空則使用第一台。
+      required: false
+      selector:
+        text:

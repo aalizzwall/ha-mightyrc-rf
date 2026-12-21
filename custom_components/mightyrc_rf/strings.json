@@ -1,0 +1,66 @@
+{
+  "config": {
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Confirm MightyRC",
+        "description": "Do you want to set up **{name}** (`{address}`) as a 433MHz RF bridge?"
+      },
+      "user": {
+        "title": "Set up MightyRC RF Bridge",
+        "description": "Select a discovered MightyRC or enter its Bluetooth MAC address. You can add/remove more BH9907U outlets anytime in Configure.",
+        "data": {
+          "address": "MightyRC Bluetooth Address",
+          "name": "First Outlet Name (optional)",
+          "rf_addr": "First Outlet RF Address (hex ending in 0)"
+        }
+      }
+    },
+    "error": {
+      "invalid_rf_addr": "Invalid RF address. Use hex 0x000000..0xFFFFF0 ending in 0 (e.g. 0x123450)."
+    },
+    "abort": {
+      "already_configured": "This MightyRC is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Manage BH9907U RF Outlets",
+        "menu_options": {
+          "add_outlet": "Add new outlet",
+          "remove_outlet": "Remove outlet",
+          "pair_outlet": "Send pairing signal to existing outlet"
+        }
+      },
+      "add_outlet": {
+        "title": "Add BH9907U Outlet",
+        "description": "Enter a name and unique 20-bit RF address (ending in 0). If 'Start pairing' is checked, hold your BH9907U side button 5s until the red LED blinks right after submitting.",
+        "data": {
+          "name": "Outlet Name",
+          "rf_addr": "RF Address (hex ending in 0)",
+          "start_pair": "Start 15-pulse pairing loop after saving"
+        }
+      },
+      "remove_outlet": {
+        "title": "Remove BH9907U Outlet",
+        "data": {
+          "rf_addr": "Select outlet to remove"
+        }
+      },
+      "pair_outlet": {
+        "title": "Pair BH9907U Outlet",
+        "description": "Select an outlet and click Submit. MightyRC will emit 15 ON pulses (every 1.5s) — hold the BH9907U button 5s until its red LED blinks and stops.",
+        "data": {
+          "rf_addr": "Select outlet to pair"
+        }
+      }
+    },
+    "error": {
+      "invalid_rf_addr": "Invalid RF address. Use hex 0x000000..0xFFFFF0 ending in 0 (e.g. 0x123450).",
+      "duplicate_rf_addr": "This RF address is already used by another outlet."
+    },
+    "abort": {
+      "no_outlets": "No outlets configured yet. Please add an outlet first."
+    }
+  }
+}
